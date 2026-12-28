@@ -1,0 +1,15 @@
+# Erst alles sperren, dann gezielt freigeben: In diesem Ordner liegen im Betrieb
+# auch Einstellungen, Protokolle und Absturzberichte mit privaten Pfaden.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/Installieren.ps1
+!/Deinstallieren.ps1
+!/quellcode/
+
+bin/
+obj/
+.vs/
+*.user

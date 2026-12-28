@@ -1,0 +1,353 @@
+﻿<Window x:Class="Spielmonitor.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource L01}"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize" Width="404" Height="590"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" FontFamily="Segoe UI">
+    <Border Background="{StaticResource Surface}" CornerRadius="12" BorderBrush="#44FF7A3D" BorderThickness="1" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="0" Opacity="0.55" Color="Black"/>
+        </Border.Effect>
+        <Grid Margin="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Kopf (zum Verschieben ziehen) -->
+            <Grid Grid.Row="0" Margin="16,12,10,6" Background="Transparent" MouseLeftButtonDown="Header_MouseDown">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{StaticResource Ember}"
+                               VerticalAlignment="Center" Margin="0,1,9,0"/>
+                    <TextBlock Text="{DynamicResource L02}" Foreground="{StaticResource Text}" FontFamily="Segoe UI Semibold" FontSize="15"/>
+                </StackPanel>
+                <!-- Echter Knopf: verarbeitet den Klick selbst, damit das Verschieben des Fensters ihn nicht abfängt -->
+                <Button Style="{StaticResource BtnIcon}" Content="&#xE711;" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        ToolTip="{DynamicResource L03}" Click="Close_Click"/>
+            </Grid>
+
+            <!-- Reiter -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="12,2,12,8">
+                <RadioButton x:Name="TabAnzeige" Style="{StaticResource Tab}" Content="{DynamicResource L04}" Tag="Anzeige" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabWeiss" Style="{StaticResource Tab}" Content="{DynamicResource L05}" Tag="Weißschutz" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabAusnahmen" Style="{StaticResource Tab}" Content="{DynamicResource L06}" Tag="Ausnahmen" Checked="Tab_Checked"/>
+                <RadioButton x:Name="TabOrdner" Style="{StaticResource Tab}" Content="{DynamicResource L07}" Tag="Ordner" Checked="Tab_Checked"/>
+            </StackPanel>
+
+            <Border Grid.Row="1" Height="1" Background="{StaticResource Line}" VerticalAlignment="Bottom" Margin="16,0"/>
+
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="16,4,12,8">
+                <Grid>
+                    <!-- ===== Anzeige ===== -->
+                    <StackPanel x:Name="PageAnzeige">
+                        <TextBlock Style="{StaticResource Section}" Text="LANGUAGE / SPRACHE"/>
+                        <Border Style="{StaticResource CardBorder}" Padding="6">
+                            <UniformGrid Columns="2">
+                                <RadioButton x:Name="LangEn" Style="{StaticResource Tab}" GroupName="Lang" Content="English" Tag="en" Checked="Lang_Checked"/>
+                                <RadioButton x:Name="LangDe" Style="{StaticResource Tab}" GroupName="Lang" Content="Deutsch" Tag="de" Checked="Lang_Checked"/>
+                            </UniformGrid>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Section}" Text="OVERLAY"/>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="{DynamicResource L08}" Style="{StaticResource Heading}"/>
+                                    <TextBlock x:Name="TransValue" Style="{StaticResource Value}" Foreground="{StaticResource Ember}"/>
+                                </Grid>
+                                <Slider x:Name="TransSlider" Minimum="0" Maximum="80" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        Margin="0,6,0,12" ValueChanged="Trans_Changed"/>
+                                <Grid>
+                                    <TextBlock Text="{DynamicResource L09}" Style="{StaticResource Heading}"/>
+                                    <TextBlock x:Name="ScaleValue" Style="{StaticResource Value}" Foreground="{StaticResource Ember}"/>
+                                </Grid>
+                                <Slider x:Name="ScaleSlider" Minimum="75" Maximum="150" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        Margin="0,6,0,2" ValueChanged="Scale_Changed"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L10}"/>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <CheckBox x:Name="WarnCheck" Style="{StaticResource Switch}" Content="{DynamicResource L11}"
+                                          Checked="Warn_Changed" Unchecked="Warn_Changed"/>
+                                <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0"
+                                           Text="{DynamicResource L12}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L13}"/>
+                        <Border Style="{StaticResource CardBorder}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Ellipse x:Name="FpsDot" Width="8" Height="8" VerticalAlignment="Top" Margin="0,5,10,0"/>
+                                <TextBlock x:Name="FpsInfo" Grid.Column="1" Style="{StaticResource Hint}"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ===== Weißschutz ===== -->
+                    <StackPanel x:Name="PageWeiss" Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L14}"/>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <CheckBox x:Name="GuardCheck" Style="{StaticResource Switch}" Content="{DynamicResource L15}"
+                                          Checked="Guard_Changed" Unchecked="Guard_Changed"/>
+                                <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0"
+                                           Text="{DynamicResource L16}"/>
+                                <CheckBox x:Name="GlobalCheck" Style="{StaticResource Switch}" Content="{DynamicResource L17}" Margin="0,12,0,0"
+                                          Checked="Guard_Changed" Unchecked="Guard_Changed"/>
+                                <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0"
+                                           Text="{DynamicResource L18}"/>
+                                <Border Background="{StaticResource Input}" CornerRadius="6" Padding="8,5" Margin="0,8,0,0" HorizontalAlignment="Left">
+                                    <TextBlock Style="{StaticResource Label}">
+                                        <Run Text="{DynamicResource L19}"/>
+                                        <Run Text="{DynamicResource L20}" Foreground="{StaticResource Text}" FontFamily="Segoe UI Semibold"/>
+                                    </TextBlock>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L21}"/>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="{DynamicResource L22}" Style="{StaticResource Heading}"/>
+                                    <TextBlock x:Name="DimValue" Style="{StaticResource Value}" Foreground="{StaticResource Ember}"/>
+                                </Grid>
+                                <Slider x:Name="DimSlider" Minimum="50" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                                        Margin="0,6,0,4" ValueChanged="Thresh_Changed"/>
+                                <Grid Margin="0,0,0,2">
+                                    <TextBlock Text="{DynamicResource L23}" Style="{StaticResource Label}" FontSize="10"/>
+                                    <TextBlock Text="{DynamicResource L24}" Style="{StaticResource Label}" FontSize="10" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <StackPanel x:Name="GlobalDimPanel" Margin="0,12,0,0">
+                                    <Grid>
+                                        <TextBlock Text="{DynamicResource L25}" Style="{StaticResource Heading}"/>
+                                        <TextBlock x:Name="DimGlobalValue" Style="{StaticResource Value}" Foreground="{StaticResource Ember}"/>
+                                    </Grid>
+                                    <Slider x:Name="DimGlobalSlider" Minimum="30" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                                            Margin="0,6,0,4" ValueChanged="Thresh_Changed"/>
+                                    <Grid Margin="0,0,0,2">
+                                        <TextBlock Text="{DynamicResource L26}" Style="{StaticResource Label}" FontSize="10"/>
+                                        <TextBlock Text="{DynamicResource L24}" Style="{StaticResource Label}" FontSize="10" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L27}"/>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="{DynamicResource L28}" Style="{StaticResource Heading}"/>
+                                    <TextBlock x:Name="ThreshValue" Style="{StaticResource Value}" Foreground="{StaticResource Ember}"/>
+                                </Grid>
+                                <Slider x:Name="ThreshSlider" Minimum="70" Maximum="95" TickFrequency="1" IsSnapToTickEnabled="True"
+                                        Margin="0,6,0,4" ValueChanged="Thresh_Changed"/>
+                                <Grid Margin="0,0,0,2">
+                                    <TextBlock Text="{DynamicResource L29}" Style="{StaticResource Label}" FontSize="10"/>
+                                    <TextBlock Text="{DynamicResource L30}" Style="{StaticResource Label}" FontSize="10" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L31}"/>
+                        <Border Style="{StaticResource CardBorder}" Background="{StaticResource WarnSoft}">
+                            <TextBlock x:Name="LimitsText" Style="{StaticResource Hint}" Foreground="#E8D3A0"
+                                       Text="• Plötzliches Weiß blitzt noch 1–3 Bilder lang auf.&#10;• Schnelles Aufblenden wird abgefangen, bevor es ganz weiß ist.&#10;• Schnee oder helle Menüs können ihn auslösen."/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ===== Ausnahmen ===== -->
+                    <StackPanel x:Name="PageAusnahmen" Visibility="Collapsed">
+                        <!-- Gerade erkannt -->
+                        <Border x:Name="CurrentCard" Style="{StaticResource CardBorder}" Margin="0,10,0,0" Visibility="Collapsed"
+                                BorderBrush="#55FF7A3D" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource L32}" Style="{StaticResource Section}" Margin="0,0,0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="32" Height="32" CornerRadius="6" Background="{StaticResource Input}" Margin="0,0,10,0">
+                                        <Image x:Name="CurrentIcon" Width="24" Height="24"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="CurrentName" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="CurrentExe" Style="{StaticResource Label}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Button Style="{StaticResource BtnAccent}" Margin="0,10,0,0" HorizontalAlignment="Stretch" Click="ExcludeCurrent_Click"
+                                        ToolTip="{DynamicResource L33}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE733;" FontFamily="Segoe MDL2 Assets" FontSize="11" VerticalAlignment="Center" Margin="0,1,7,0"/>
+                                        <TextBlock Text="{DynamicResource L34}"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Hinzufügen -->
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L35}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid>
+                                <TextBox x:Name="AddBox" Style="{StaticResource InputBox}" KeyDown="AddBox_KeyDown" TextChanged="AddBox_TextChanged"/>
+                                <TextBlock x:Name="AddPlaceholder" Text="{DynamicResource L36}" Style="{StaticResource Label}" FontSize="12"
+                                           Foreground="{StaticResource Faint}" Margin="10,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            </Grid>
+                            <Button Grid.Column="1" Style="{StaticResource BtnAccent}" Content="{DynamicResource L37}" Margin="6,0,0,0" Click="Add_Click"/>
+                        </Grid>
+                        <WrapPanel Margin="0,6,0,0">
+                            <Button Style="{StaticResource BtnSmall}" Margin="0,0,6,0" Click="Browse_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE8E5;" FontFamily="Segoe MDL2 Assets" FontSize="10" VerticalAlignment="Center" Margin="0,1,6,0"/>
+                                    <TextBlock Text="{DynamicResource L38}"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="RunningToggle" Style="{StaticResource BtnSmall}" Click="RunningToggle_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE7C4;" FontFamily="Segoe MDL2 Assets" FontSize="10" VerticalAlignment="Center" Margin="0,1,6,0"/>
+                                    <TextBlock x:Name="RunningToggleText" Text="Aus laufenden Programmen"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+
+                        <!-- Laufende Programme (aufklappbar) -->
+                        <Border x:Name="RunningCard" Style="{StaticResource CardBorder}" Margin="0,8,0,0" Padding="6" Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock x:Name="RunningEmpty" Style="{StaticResource Hint}" Margin="6,4" Visibility="Collapsed"
+                                           Text="{DynamicResource L39}"/>
+                                <StackPanel x:Name="RunningList"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Liste -->
+                        <Grid Margin="0,14,0,6">
+                            <TextBlock x:Name="ExcludeHeader" Style="{StaticResource Section}" Margin="0" Text="AUSGESCHLOSSEN"/>
+                        </Grid>
+                        <Border Style="{StaticResource CardBorder}" Padding="6">
+                            <StackPanel>
+                                <StackPanel x:Name="ExcludeEmpty" Margin="6,8" Visibility="Collapsed">
+                                    <TextBlock Style="{StaticResource Hint}"
+                                               Text="{DynamicResource L40}"/>
+                                </StackPanel>
+                                <StackPanel x:Name="ExcludeList"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Zuletzt erkannt -->
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L41}"/>
+                        <Border Style="{StaticResource CardBorder}" Padding="6">
+                            <StackPanel>
+                                <TextBlock x:Name="RecentEmpty" Style="{StaticResource Hint}" Margin="6,8" Visibility="Collapsed"
+                                           Text="{DynamicResource L42}"/>
+                                <StackPanel x:Name="RecentList"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Integrierte -->
+                        <Button x:Name="BuiltInToggle" Style="{StaticResource BtnSmall}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="BuiltInToggle_Click"/>
+                        <Border x:Name="BuiltInCard" Style="{StaticResource CardBorder}" Margin="0,6,0,0" Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,6"
+                                           Text="{DynamicResource L43}"/>
+                                <TextBlock x:Name="BuiltInText" Style="{StaticResource Label}" TextWrapping="Wrap" LineHeight="16"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ===== Ordner ===== -->
+                    <StackPanel x:Name="PageOrdner" Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource Section}" Text="{DynamicResource L44}"/>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="32" Height="32" CornerRadius="6" Background="{StaticResource Input}" Margin="0,0,10,0">
+                                        <Image x:Name="GameIcon" Width="24" Height="24"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="GameTitle" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="GamePathText" Style="{StaticResource Label}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Button x:Name="GameFolderButton" Style="{StaticResource Btn}" Margin="0,10,0,0" HorizontalAlignment="Stretch" Click="GameFolder_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE838;" FontFamily="Segoe MDL2 Assets" FontSize="11" VerticalAlignment="Center" Margin="0,1,7,0"/>
+                                        <TextBlock Text="{DynamicResource L45}"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource Section}" Text="SPIELMONITOR"/>
+                        <Border Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <TextBlock x:Name="MonitorPathText" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <UniformGrid Columns="2">
+                                    <Button Style="{StaticResource Btn}" Margin="0,0,3,6" Click="MonitorFolder_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE838;" FontFamily="Segoe MDL2 Assets" FontSize="11" VerticalAlignment="Center" Margin="0,1,7,0"/>
+                                            <TextBlock Text="{DynamicResource L46}"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="LastReportButton" Style="{StaticResource Btn}" Margin="3,0,0,6" Click="LastReport_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" FontSize="11" VerticalAlignment="Center" Margin="0,1,7,0"/>
+                                            <TextBlock Text="{DynamicResource L47}"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource Btn}" Margin="0,0,3,0" Click="Logs_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" FontSize="11" VerticalAlignment="Center" Margin="0,1,7,0"/>
+                                            <TextBlock Text="{DynamicResource L48}"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource Btn}" Margin="3,0,0,0" Click="Reports_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="11" VerticalAlignment="Center" Margin="0,1,7,0"/>
+                                            <TextBlock Text="{DynamicResource L49}"/>
+                                        </StackPanel>
+                                    </Button>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Fuß -->
+            <Border Grid.Row="3" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="16,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="Toast" Style="{StaticResource Label}" Foreground="{StaticResource Good}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                    <Button Grid.Column="1" Style="{StaticResource BtnDanger}" Click="Quit_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="10" VerticalAlignment="Center" Margin="0,1,6,0"/>
+                            <TextBlock Text="{DynamicResource L50}"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

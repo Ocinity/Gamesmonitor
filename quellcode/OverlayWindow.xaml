@@ -1,0 +1,126 @@
+﻿<Window x:Class="Spielmonitor.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Spielmonitor"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize" ShowActivated="False"
+        SizeToContent="WidthAndHeight" Left="0" Top="0"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Grid x:Name="Root">
+        <Grid.LayoutTransform>
+            <ScaleTransform x:Name="RootScale" ScaleX="1" ScaleY="1"/>
+        </Grid.LayoutTransform>
+
+        <!-- Zugeklappt: kleiner Pfeil nach unten -->
+        <Border x:Name="Mini" Width="38" Height="24" CornerRadius="0,0,8,0" Background="#121216"
+                BorderBrush="#55FF7A3D" BorderThickness="0,0,1,1"
+                HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand"
+                MouseLeftButtonUp="Mini_Click" ToolTip="{DynamicResource L51}">
+            <Grid>
+                <Path Data="M 0 0 L 12 0 L 6 7 Z" Fill="{StaticResource Ember}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Ellipse x:Name="MiniDot" Width="5" Height="5" Fill="{StaticResource Good}" HorizontalAlignment="Right"
+                         VerticalAlignment="Top" Margin="0,4,4,0" Visibility="Collapsed" ToolTip="{DynamicResource L52}"/>
+            </Grid>
+        </Border>
+
+        <!-- Aufgeklappt -->
+        <Border x:Name="PanelBox" Visibility="Collapsed" Width="264" Background="#121216" CornerRadius="0,0,10,0"
+                BorderBrush="#55FF7A3D" BorderThickness="0,0,1,1" Padding="12,6,10,10"
+                HorizontalAlignment="Left" VerticalAlignment="Top">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="TitleText" Grid.Column="0" Text="Spielmonitor" Foreground="{StaticResource Text}"
+                               FontFamily="Segoe UI Semibold" FontSize="13" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource Icon}" Text="&#xE713;" ToolTip="{DynamicResource L02}"
+                               MouseLeftButtonUp="Gear_Click"/>
+                    <TextBlock Grid.Column="2" Style="{StaticResource Icon}" Text="&#xE70E;" ToolTip="{DynamicResource L53}"
+                               MouseLeftButtonUp="Collapse_Click"/>
+                </Grid>
+                <TextBlock x:Name="Status" Style="{StaticResource Label}" TextWrapping="Wrap" Margin="0,1,0,6"/>
+                <Border x:Name="WarnBox" CornerRadius="6" Padding="8,5" Margin="0,-2,0,8" Visibility="Collapsed">
+                    <StackPanel x:Name="WarnList"/>
+                </Border>
+                <TextBlock x:Name="Retry" Text="{DynamicResource L54}" Foreground="{StaticResource Ember}" FontSize="11"
+                           Cursor="Hand" TextDecorations="Underline" Margin="0,-3,0,6" Visibility="Collapsed"
+                           MouseLeftButtonUp="Retry_Click"/>
+
+                <!-- FPS -->
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                        <TextBlock x:Name="FpsValue" Text="–" Foreground="{StaticResource Ember}" FontFamily="Segoe UI Semibold"
+                                   FontSize="30" Margin="0,-4,0,-4"/>
+                        <TextBlock Text=" FPS" Style="{StaticResource Label}" VerticalAlignment="Bottom" Margin="2,0,0,3"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                        <TextBlock x:Name="Low1Value" Text="1% Low –" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="FrameValue" Text="Bildzeit –" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- CPU -->
+                <Grid>
+                    <TextBlock Text="CPU" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="CpuValue" Text="–" Style="{StaticResource Value}"/>
+                </Grid>
+                <Border Background="{StaticResource Track}" Height="3" CornerRadius="1.5" Margin="0,2,0,5">
+                    <Border x:Name="CpuBar" Background="{StaticResource Ember}" CornerRadius="1.5" HorizontalAlignment="Left" Width="0"/>
+                </Border>
+
+                <!-- GPU -->
+                <Grid>
+                    <TextBlock Text="GPU" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="GpuValue" Text="–" Style="{StaticResource Value}"/>
+                </Grid>
+                <Border Background="{StaticResource Track}" Height="3" CornerRadius="1.5" Margin="0,2,0,5">
+                    <Border x:Name="GpuBar" Background="{StaticResource Ember}" CornerRadius="1.5" HorizontalAlignment="Left" Width="0"/>
+                </Border>
+
+                <!-- VRAM -->
+                <Grid>
+                    <TextBlock Text="VRAM" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="VramValue" Text="–" Style="{StaticResource Value}"/>
+                </Grid>
+                <Border Background="{StaticResource Track}" Height="3" CornerRadius="1.5" Margin="0,2,0,5">
+                    <Border x:Name="VramBar" Background="{StaticResource Ember}" CornerRadius="1.5" HorizontalAlignment="Left" Width="0"/>
+                </Border>
+
+                <!-- Laufwerk -->
+                <Grid>
+                    <TextBlock x:Name="DiskLabel" Text="Laufwerk" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="DiskValue" Text="–" Style="{StaticResource Value}"/>
+                </Grid>
+                <Border Background="{StaticResource Track}" Height="3" CornerRadius="1.5" Margin="0,2,0,5">
+                    <Border x:Name="DiskBar" Background="{StaticResource Ember}" CornerRadius="1.5" HorizontalAlignment="Left" Width="0"/>
+                </Border>
+
+                <!-- RAM -->
+                <Grid>
+                    <TextBlock Text="{DynamicResource L55}" Style="{StaticResource Label}"/>
+                    <TextBlock x:Name="RamValue" Text="–" Style="{StaticResource Value}"/>
+                </Grid>
+                <Border Background="{StaticResource Track}" Height="3" CornerRadius="1.5" Margin="0,2,0,2">
+                    <Border x:Name="RamBar" Background="{StaticResource Ember}" CornerRadius="1.5" HorizontalAlignment="Left" Width="0"/>
+                </Border>
+
+                <TextBlock x:Name="GameLine" Style="{StaticResource Label}" Margin="0,4,0,0" Visibility="Collapsed" TextWrapping="Wrap"/>
+                <TextBlock x:Name="GuardLine" Style="{StaticResource Label}" Margin="0,4,0,0" Visibility="Collapsed"/>
+                <TextBlock x:Name="ReportLine" Text="{DynamicResource L56}" Foreground="{StaticResource Ember}" FontSize="11"
+                           Cursor="Hand" TextDecorations="Underline" Margin="0,6,0,0" Visibility="Collapsed"
+                           MouseLeftButtonUp="Report_Click"/>
+                <TextBlock x:Name="CrashLine" Foreground="{StaticResource Bad}" FontSize="11" TextWrapping="Wrap"
+                           Margin="0,6,0,0" Visibility="Collapsed" Cursor="Hand" MouseLeftButtonUp="Crash_Click"
+                           ToolTip="{DynamicResource L57}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
