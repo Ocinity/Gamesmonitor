@@ -610,7 +610,7 @@ internal sealed class Session : IDisposable
                     : sr.Count(r => r.CpuMaxCore >= 90) > sr.Count / 2
                         ? T("Die Ruckler treten auf, wenn ein Prozessorkern am Limit ist – CPU-lastige Einstellungen senken oder ein FPS-Limit etwas unter dem Durchschnitt setzen.", "The stutters occur when a processor core is at its limit – lower CPU-heavy settings or set an FPS cap slightly below the average.")
                         : T("Keine klare Ursache bei Laufwerk, VRAM oder Prozessor – häufig ist das Shader-Kompilierung (wird bei weiteren Starts besser) oder ein Hintergrundprogramm/Overlay.", "No clear cause in drive, VRAM or processor – often this is shader compilation (improves with further starts) or a background program/overlay.");
-            tips.Add(T($"Spürbare Ruckler: {(stut / minutes):F1} pro Minute. {cause}", $"Noticeable stutter: {(stut / minutes):F1} per minute. {cause}"));
+            tips.Add(T($"Spürbare Ruckler: {(stut / minutes).ToString("F1", Cul)} pro Minute. {cause}", $"Noticeable stutter: {(stut / minutes).ToString("F1", Cul)} per minute. {cause}"));
         }
 
         var lows = fpsRows.Where(r => !double.IsNaN(r.Low1)).Select(r => r.Low1).OrderBy(x => x).ToList();

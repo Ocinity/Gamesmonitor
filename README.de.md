@@ -8,6 +8,9 @@
 
 Gamesmonitor ist ein kleines Programm für Windows. Es zeigt FPS und Auslastung, protokolliert jede Sitzung und hilft herauszufinden, warum ein Spiel ruckelt oder abstürzt. Der eingebaute Weißschutz dunkelt den Bildschirm ab, wenn das Bild plötzlich weiß wird.
 
+![Weißschutz: dunkle Szene, plötzliches Weiß und dasselbe Bild abgedunkelt](docs/white-guard-de.png)
+*Schematische Darstellung des Weißschutzes. Der kurze Moment, bis er reagiert, ist nicht zu sehen, siehe [Grenzen](#grenzen-des-weißschutzes).*
+
 ## Funktionen
 
 - **Live-Anzeige:** FPS, 1 % Low, Bildzeit, CPU, GPU, VRAM, Laufwerk und Arbeitsspeicher
@@ -18,6 +21,25 @@ Gamesmonitor ist ein kleines Programm für Windows. Es zeigt FPS und Auslastung,
 - **Zwei Sprachen:** Englisch (Standard) und Deutsch, umschaltbar in den Einstellungen ganz oben im ersten Reiter
 
 Gamesmonitor hängt sich nicht in Spiele ein und sendet keine Daten ins Internet.
+
+## Screenshots
+
+Alle gezeigten Werte sind Beispieldaten.
+
+**Overlay auf dem zweiten Monitor**
+
+<img src="docs/overlay-de.png" width="300" alt="Overlay mit FPS und Auslastung">
+
+**Einstellungen mit Weißschutz**
+
+<img src="docs/settings-de.png" width="700" alt="Einstellungen: Anzeige und Weißschutz">
+
+<details>
+<summary><b>Sitzungsbericht (zum Öffnen klicken)</b></summary>
+
+<img src="docs/session-report-de.png" width="700" alt="Auszug aus einem Sitzungsbericht">
+
+</details>
 
 ## Voraussetzungen
 

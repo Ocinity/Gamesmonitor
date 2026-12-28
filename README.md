@@ -8,6 +8,9 @@
 
 Gamesmonitor is a small Windows program. It shows FPS and hardware usage, logs every session and helps you find out why a game stutters or crashes. Its white guard dims the screen when the picture suddenly turns white.
 
+![White guard: dark scene, sudden white, and the same picture dimmed](docs/white-guard.png)
+*Illustration of the white guard. The moment before it reacts is not shown, see [limits](#limits-of-the-white-guard).*
+
 ## Features
 
 - **Live display:** FPS, 1% low, frame time, CPU, GPU, VRAM, drive and memory
@@ -18,6 +21,25 @@ Gamesmonitor is a small Windows program. It shows FPS and hardware usage, logs e
 - **Two languages:** English (default) and German, switchable at the top of the first settings tab
 
 Gamesmonitor does not hook into games and sends no data to the internet.
+
+## Screenshots
+
+All values shown are sample data.
+
+**Overlay on the second monitor**
+
+<img src="docs/overlay.png" width="300" alt="Overlay with FPS and hardware usage">
+
+**Settings with white guard**
+
+<img src="docs/settings.png" width="700" alt="Settings: display and white guard">
+
+<details>
+<summary><b>Session report (click to open)</b></summary>
+
+<img src="docs/session-report.png" width="700" alt="Excerpt from a session report">
+
+</details>
 
 ## Requirements
 
