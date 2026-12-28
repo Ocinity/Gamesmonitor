@@ -5,8 +5,12 @@
 !/.gitattributes
 !/README.md
 !/LICENSE
-!/Installieren.ps1
-!/Deinstallieren.ps1
+!/Install.ps1
+!/Install.cmd
+!/Uninstall.ps1
+!/Uninstall.cmd
+!/README.de.md
+!/THIRD-PARTY-NOTICES.txt
 !/quellcode/
 
 bin/

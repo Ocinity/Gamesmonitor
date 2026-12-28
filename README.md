@@ -1,62 +1,70 @@
-<img src="quellcode/icon.png" width="96" alt="Spielmonitor-Icon">
+<img src="quellcode/icon.png" width="96" alt="Spielmonitor icon">
 
 # Spielmonitor
 
-**Für die Nutzung mit zwei Monitoren konzipiert:** Auf dem Hauptmonitor läuft das Spiel, auf dem zweiten Monitor das Overlay.
+**English** · [Deutsch](README.de.md)
 
-Der Spielmonitor ist ein kleines Programm für Windows. Es zeigt FPS und Auslastung, protokolliert jede Sitzung und hilft herauszufinden, warum ein Spiel ruckelt oder abstürzt. Der eingebaute Weißschutz dunkelt den Bildschirm ab, wenn das Bild plötzlich weiß wird.
+**Designed for dual-monitor setups:** the game runs on your main monitor, the overlay on the second one.
 
-*English: a lightweight Windows game monitor designed for dual-monitor setups: the game runs on your main display, the overlay on the second one. It offers FPS and hardware stats, session and crash reports, and a guard that dims sudden white screens. The interface and reports are in English by default and can be switched to German in the settings. MIT licensed.*
+Spielmonitor (German for "game monitor") is a small Windows program. It shows FPS and hardware usage, logs every session and helps you find out why a game stutters or crashes. Its white guard dims the screen when the picture suddenly turns white.
 
-## Funktionen
+## Features
 
-- **Live-Anzeige:** FPS, 1 % Low, Bildzeit, CPU, GPU, VRAM, Laufwerk und Arbeitsspeicher
-- **Spielerkennung:** erkennt laufende Spiele selbst; falsch erkannte Programme lassen sich ausschließen
-- **Sitzungsbericht:** nach jedem Spiel eine Auswertung mit Rucklern, möglichen Ursachen und Tipps, dazu die Messwerte als CSV
-- **Absturzbericht:** sammelt nach einem Absturz die Angaben von Windows und die letzten Messwerte
-- **Weißschutz:** Stärke und Schwelle einstellbar, auf Wunsch auch außerhalb von Spielen; an/aus mit `Strg+Alt+W`
-- **Zwei Sprachen:** Englisch (Standard) und Deutsch, umschaltbar in den Einstellungen unter „Display“
+- **Live display:** FPS, 1% low, frame time, CPU, GPU, VRAM, drive and memory
+- **Game detection:** finds running games by itself; wrongly detected programs can be excluded
+- **Session report:** after every game, a summary with stutters, possible causes and tips, plus the raw data as CSV
+- **Crash report:** after a crash, collects what Windows recorded and the last measurements
+- **White guard:** adjustable strength and threshold, optionally outside of games too; toggle with `Ctrl+Alt+W`
+- **Two languages:** English (default) and German, switchable at the top of the first settings tab
 
-Der Spielmonitor hängt sich nicht in Spiele ein und sendet keine Daten ins Internet.
+Spielmonitor does not hook into games and sends no data to the internet.
 
-## Voraussetzungen
+## Requirements
 
-- **Zwei Monitore**
-- Windows 10 oder 11, 64 Bit (entwickelt und getestet nur unter Windows 11)
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) zum Bauen
-- Administratorrechte für die FPS-Messung
-- NVIDIA-Karte für GPU-Temperatur, Takt, Leistung und Drosselung; ohne sie fehlen diese Werte
+- **Two monitors**
+- Windows 10 or 11, 64-bit (developed and tested on Windows 11 only)
+- [.NET 8 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/8.0)
+- Administrator rights for measuring FPS
+- An NVIDIA card for GPU temperature, clock, power and throttling; without one, these values are missing
 
-Mit nur einem Monitor startet das Programm zwar, das Overlay liegt dann aber oben links auf dem Hauptmonitor und kann das Spiel verdecken. Dafür ist es nicht gedacht.
+The program also starts with a single monitor, but the overlay then sits in the top left corner of your main monitor and can cover the game. It is not meant to be used that way.
 
 ## Installation
 
-PowerShell **als Administrator** öffnen, in den Projektordner wechseln und ausführen:
+1. Download the ZIP file from [Releases](https://github.com/Ocinity/Spielmonitor/releases/latest) and **extract all of it**.
+2. Double-click `Install.cmd` and confirm the Windows prompt.
+3. Spielmonitor starts and appears as a small arrow in the top left corner of the second monitor. Click it to open the overlay, and the gear icon to open the settings.
+
+The program is not digitally signed, so Windows may show a warning before it starts.
+
+The installer copies the program to `C:\Program Files\Spielmonitor`, makes it start when you sign in (with administrator rights, without further prompts) and creates a desktop shortcut.
+
+**Uninstall:** double-click `Uninstall.cmd`. Your settings and reports are kept.
+
+## Build it yourself
+
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). In the project folder:
 
 ```powershell
 dotnet publish quellcode -c Release -o app
-powershell -ExecutionPolicy Bypass -File .\Installieren.ps1
+.\Install.cmd
 ```
 
-Das Skript richtet eine Aufgabe ein, die den Spielmonitor bei der Anmeldung mit Administratorrechten startet, und legt eine Desktop-Verknüpfung an. Damit startest du ihn auch zum ersten Mal.
+Code comments and some folder names are in German (`quellcode` = source code).
 
-**Sicherheit:** Weil das Programm mit Administratorrechten startet, sollte der Ordner `app` an einem Ort liegen, den nur Administratoren ändern können, zum Beispiel unter `C:\Program Files`.
+## Where your data is stored
 
-Entfernen: `Deinstallieren.ps1` auf dieselbe Weise ausführen. Protokolle und Einstellungen bleiben dabei erhalten.
+Settings, logs and crash reports are in `%USERPROFILE%\Spielmonitor` (`protokolle` = logs, `absturzberichte` = crash reports). They contain file paths and therefore often your Windows user name. Look through them before you publish them, for example in a bug report.
 
-## Wo die Daten liegen
+## Limits of the white guard
 
-Einstellungen, Protokolle und Absturzberichte liegen unter `%USERPROFILE%\Spielmonitor`. Sie enthalten Dateipfade und damit oft den Windows-Benutzernamen. Sieh sie durch, bevor du sie veröffentlichst, etwa in einem Fehlerbericht.
+> **Not a medical safety device.** The white guard reacts only after a bright picture has been detected. A short flash remains visible. Do not rely on it if you have photosensitive epilepsy.
 
-## Grenzen des Weißschutzes
+- It triggers only when most of the picture is white.
+- In exclusive fullscreen, Windows normally allows at most 50% dimming. The registry value `GdiIcmGammaRange` = `256` (DWORD) under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ICM` should lift this limit after a restart. More than 50% has not been tested yet.
 
-> **Kein medizinischer Schutz.** Der Weißschutz reagiert erst, nachdem ein helles Bild erkannt wurde. Ein kurzer Blitz bleibt sichtbar. Bei lichtempfindlicher Epilepsie darfst du dich nicht darauf verlassen.
+Behavior with anti-cheat systems has not been tested.
 
-- Er greift nur, wenn der größte Teil des Bildes weiß ist.
-- Im exklusiven Vollbild erlaubt Windows normalerweise höchstens 50 % Abdunklung. Der Registry-Wert `GdiIcmGammaRange` = `256` (DWORD) unter `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ICM` soll diese Sperre nach einem Neustart aufheben. Mehr als 50 % sind noch nicht getestet.
+## License
 
-Das Verhalten mit Anti-Cheat-Systemen ist nicht getestet.
-
-## Lizenz
-
-[MIT](LICENSE). Verwendet [TraceEvent](https://github.com/microsoft/perfview) und [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows), beide ebenfalls MIT.
+[MIT](LICENSE). The bundled libraries are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

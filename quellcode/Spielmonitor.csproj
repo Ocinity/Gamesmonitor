@@ -16,6 +16,8 @@
     <SelfContained>false</SelfContained>
     <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
     <Version>1.0.0</Version>
+    <!-- keine lokalen Ordnerpfade in den Programmdateien -->
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
   </PropertyGroup>
 
   <ItemGroup>
