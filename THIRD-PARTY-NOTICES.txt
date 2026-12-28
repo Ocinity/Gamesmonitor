@@ -1,4 +1,4 @@
-Spielmonitor ships with the following libraries. All of them are licensed under the MIT License (text below).
+Gamesmonitor ships with the following libraries. All of them are licensed under the MIT License (text below).
 
 - Microsoft.Diagnostics.Tracing.TraceEvent (incl. Dia2Lib, TraceReloggerLib, KernelTraceControl, msdia140), Microsoft.Diagnostics.NETCore.Client
 - Microsoft.Extensions.* and System.* (Collections.Immutable, IO.Pipelines, Reflection.Metadata, Text.Encodings.Web, Text.Json)

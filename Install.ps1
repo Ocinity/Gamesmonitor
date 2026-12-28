@@ -1,11 +1,11 @@
-﻿# Installs Spielmonitor (asks for administrator rights once) / richtet den Spielmonitor ein
-# - copies the program to C:\Program Files\Spielmonitor, where only administrators can change it
-# - scheduled task "Spielmonitor": starts at logon with highest privileges, without a UAC prompt (needed for FPS)
+﻿# Installs Gamesmonitor (asks for administrator rights once) / richtet den Gamesmonitor ein
+# - copies the program to C:\Program Files\Gamesmonitor, where only administrators can change it
+# - scheduled task "Gamesmonitor": starts at logon with highest privileges, without a UAC prompt (needed for FPS)
 # - desktop shortcut that starts this task
 param(
     [string]$Source = (Join-Path $PSScriptRoot 'app'),
-    [string]$InstallDir = (Join-Path $env:ProgramFiles 'Spielmonitor'),
-    [string]$TaskName = 'Spielmonitor',
+    [string]$InstallDir = (Join-Path $env:ProgramFiles 'Gamesmonitor'),
+    [string]$TaskName = 'Gamesmonitor',
     [string]$User = "$env:USERDOMAIN\$env:USERNAME",
     [string]$Desktop = [Environment]::GetFolderPath('Desktop'),
     [switch]$NoStart,
@@ -27,8 +27,8 @@ if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
 }
 
 try {
-    if (-not (Test-Path (Join-Path $Source 'Spielmonitor.exe'))) {
-        throw (Get-Msg "Spielmonitor.exe nicht gefunden in: $Source. Wurde die ZIP-Datei vollständig entpackt?" "Spielmonitor.exe not found in: $Source. Did you extract the whole ZIP file?")
+    if (-not (Test-Path (Join-Path $Source 'Gamesmonitor.exe'))) {
+        throw (Get-Msg "Gamesmonitor.exe nicht gefunden in: $Source. Wurde die ZIP-Datei vollständig entpackt?" "Gamesmonitor.exe not found in: $Source. Did you extract the whole ZIP file?")
     }
     if (-not (Test-Path (Join-Path $env:ProgramFiles 'dotnet\shared\Microsoft.WindowsDesktop.App\8.*'))) {
         throw (Get-Msg 'Es fehlt die ".NET 8 Desktop Runtime (x64)". Bitte hier laden, installieren und dann erneut starten: https://dotnet.microsoft.com/download/dotnet/8.0' `
@@ -36,8 +36,8 @@ try {
     }
 
     # Laufende Version beenden (nur Prozesse aus dem Zielordner), dann kopieren
-    $exe = Join-Path $InstallDir 'Spielmonitor.exe'
-    Get-Process Spielmonitor -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } | ForEach-Object { $_ | Stop-Process -Force; $_.WaitForExit(5000) | Out-Null }
+    $exe = Join-Path $InstallDir 'Gamesmonitor.exe'
+    Get-Process Gamesmonitor -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } | ForEach-Object { $_ | Stop-Process -Force; $_.WaitForExit(5000) | Out-Null }
     New-Item -ItemType Directory -Force $InstallDir | Out-Null
     Copy-Item (Join-Path $Source '*') $InstallDir -Recurse -Force
     Get-ChildItem $InstallDir -Recurse -File | Unblock-File
@@ -49,7 +49,7 @@ try {
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
         -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -Priority 4
     Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Principal $principal `
-        -Settings $settings -Description 'Spielmonitor: game overlay for the second monitor' -Force | Out-Null
+        -Settings $settings -Description 'Gamesmonitor: game overlay for the second monitor' -Force | Out-Null
 
     $ws = New-Object -ComObject WScript.Shell
     $lnk = $ws.CreateShortcut((Join-Path $Desktop "$TaskName.lnk"))
@@ -57,11 +57,11 @@ try {
     $lnk.Arguments = "/run /tn `"$TaskName`""
     $lnk.IconLocation = "$exe,0"
     $lnk.WindowStyle = 7
-    $lnk.Description = 'Spielmonitor'
+    $lnk.Description = 'Gamesmonitor'
     $lnk.Save()
 
     if (-not $NoStart) { Start-ScheduledTask -TaskName $TaskName }
-    Write-Host (Get-Msg "Fertig. Spielmonitor liegt in $InstallDir und startet ab jetzt bei der Anmeldung." "Done. Spielmonitor is in $InstallDir and now starts when you sign in.") -ForegroundColor Green
+    Write-Host (Get-Msg "Fertig. Gamesmonitor liegt in $InstallDir und startet ab jetzt bei der Anmeldung." "Done. Gamesmonitor is in $InstallDir and now starts when you sign in.") -ForegroundColor Green
 }
 catch {
     Write-Host "$(Get-Msg 'Fehler' 'Error'): $($_.Exception.Message)" -ForegroundColor Red

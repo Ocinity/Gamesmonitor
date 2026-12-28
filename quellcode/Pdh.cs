@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>Windows-Leistungsindikatoren über PDH, mit englischen Namen (funktioniert auf deutschem Windows).</summary>
 internal sealed class PdhQuery : IDisposable

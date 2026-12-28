@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>
 /// Dunkelt einen Monitor über seine Gammatabelle ab. Wirkt auch bei exklusivem Vollbild, wo kein Fenster über dem Spiel liegen kann.

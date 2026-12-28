@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>
 /// CPU-Anteil aller Prozesse seit der letzten Messung, über die Taktzyklen-Zähler von Windows.

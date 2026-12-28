@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>Sprache der Oberfläche und der Berichte (Englisch ist Standard, Deutsch wählbar).</summary>
 internal static class Loc
@@ -58,7 +58,7 @@ internal static class Loc
 
     static readonly (string Key, string De, string En)[] Ui =
     {
-        ("L01", "Spielmonitor – Einstellungen", "Spielmonitor – Settings"),
+        ("L01", "Gamesmonitor – Einstellungen", "Gamesmonitor – Settings"),
         ("L02", "Einstellungen", "Settings"),
         ("L03", "Schließen (Esc)", "Close (Esc)"),
         ("L04", "Anzeige", "Display"),
@@ -108,7 +108,7 @@ internal static class Loc
         ("L48", "Protokolle", "Logs"),
         ("L49", "Absturzberichte", "Crash reports"),
         ("L50", "Beenden", "Quit"),
-        ("L51", "Spielmonitor aufklappen und laufendes Spiel suchen", "Expand Spielmonitor and look for a running game"),
+        ("L51", "Gamesmonitor aufklappen und laufendes Spiel suchen", "Expand Gamesmonitor and look for a running game"),
         ("L52", "Ein Spiel wird überwacht", "A game is being monitored"),
         ("L53", "Zuklappen (Messung läuft weiter)", "Collapse (measurement keeps running)"),
         ("L54", "Erneut suchen", "Search again"),

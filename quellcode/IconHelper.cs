@@ -4,7 +4,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>Programmsymbole für die Listen im Einstellungsfenster (zwischengespeichert).</summary>
 internal static class IconHelper

@@ -5,7 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 public partial class SettingsWindow : Window
 {
@@ -73,7 +73,7 @@ public partial class SettingsWindow : Window
         FpsDot.Fill = (Brush)FindResource(fps ? "Good" : "Bad");
         FpsInfo.Text = fps
             ? T("Aktiv. Die Bildausgaben werden über Windows gezählt – ohne Eingriff ins Spiel.", "Active. Frames are counted through Windows, without touching the game.")
-            : T("Aus: ", "Off: ") + _c.Fps.Error + T(". Über die Desktop-Verknüpfung „Spielmonitor“ starten – dann läuft er mit Administratorrechten.", ". Start it with the “Spielmonitor” desktop shortcut – it then runs with administrator rights.");
+            : T("Aus: ", "Off: ") + _c.Fps.Error + T(". Über die Desktop-Verknüpfung „Gamesmonitor“ starten – dann läuft er mit Administratorrechten.", ". Start it with the “Gamesmonitor” desktop shortcut – it then runs with administrator rights.");
 
         MonitorPathText.Text = Paths.Root;
         LimitsText.Text = T("• Plötzliches Weiß blitzt noch 1–3 Bilder lang auf.\n• Schnelles Aufblenden wird abgefangen, bevor es ganz weiß ist.\n• Schnee oder helle Menüs können ihn auslösen.",
@@ -533,7 +533,7 @@ public partial class SettingsWindow : Window
         if (_c.State == MonitorState.Tracking)
         {
             _modal = true;
-            var r = MessageBox.Show(this, T("Gerade wird ein Spiel überwacht. Trotzdem beenden?", "A game is being monitored right now. Quit anyway?"), "Spielmonitor",
+            var r = MessageBox.Show(this, T("Gerade wird ein Spiel überwacht. Trotzdem beenden?", "A game is being monitored right now. Quit anyway?"), "Gamesmonitor",
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
             _modal = false;
             if (r != MessageBoxResult.Yes) return;

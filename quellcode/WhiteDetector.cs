@@ -1,4 +1,4 @@
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>
 /// Entscheidet anhand der Bildhelligkeit, wann abgedunkelt und wann wieder freigegeben wird.

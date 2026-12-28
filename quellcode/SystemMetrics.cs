@@ -1,4 +1,4 @@
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 internal sealed class DiskSample
 {

@@ -1,12 +1,12 @@
-<img src="quellcode/icon.png" width="96" alt="Spielmonitor-Icon">
+<img src="quellcode/icon.png" width="96" alt="Gamesmonitor-Icon">
 
-# Spielmonitor
+# Gamesmonitor
 
 [English](README.md) · **Deutsch**
 
 **Für die Nutzung mit zwei Monitoren konzipiert:** Auf dem Hauptmonitor läuft das Spiel, auf dem zweiten Monitor das Overlay.
 
-Der Spielmonitor ist ein kleines Programm für Windows. Es zeigt FPS und Auslastung, protokolliert jede Sitzung und hilft herauszufinden, warum ein Spiel ruckelt oder abstürzt. Der eingebaute Weißschutz dunkelt den Bildschirm ab, wenn das Bild plötzlich weiß wird.
+Gamesmonitor ist ein kleines Programm für Windows. Es zeigt FPS und Auslastung, protokolliert jede Sitzung und hilft herauszufinden, warum ein Spiel ruckelt oder abstürzt. Der eingebaute Weißschutz dunkelt den Bildschirm ab, wenn das Bild plötzlich weiß wird.
 
 ## Funktionen
 
@@ -17,7 +17,7 @@ Der Spielmonitor ist ein kleines Programm für Windows. Es zeigt FPS und Auslast
 - **Weißschutz:** Stärke und Schwelle einstellbar, auf Wunsch auch außerhalb von Spielen; an/aus mit `Strg+Alt+W`
 - **Zwei Sprachen:** Englisch (Standard) und Deutsch, umschaltbar in den Einstellungen ganz oben im ersten Reiter
 
-Der Spielmonitor hängt sich nicht in Spiele ein und sendet keine Daten ins Internet.
+Gamesmonitor hängt sich nicht in Spiele ein und sendet keine Daten ins Internet.
 
 ## Voraussetzungen
 
@@ -31,15 +31,15 @@ Mit nur einem Monitor startet das Programm zwar, das Overlay liegt dann aber obe
 
 ## Installation
 
-1. Unter [Releases](https://github.com/Ocinity/Spielmonitor/releases/latest) die ZIP-Datei laden und **vollständig entpacken**.
+1. Unter [Releases](https://github.com/Ocinity/Gamesmonitor/releases/latest) die ZIP-Datei laden und **vollständig entpacken**.
 2. `Install.cmd` doppelklicken und die Windows-Abfrage bestätigen.
-3. Der Spielmonitor startet und erscheint als kleiner Pfeil oben links auf dem zweiten Monitor. Ein Klick darauf öffnet das Overlay, das Zahnrad die Einstellungen.
+3. Gamesmonitor startet und erscheint als kleiner Pfeil oben links auf dem zweiten Monitor. Ein Klick darauf öffnet das Overlay, das Zahnrad die Einstellungen.
 
 Die Oberfläche startet auf Englisch. Auf Deutsch stellst du sie im ersten Reiter der Einstellungen um.
 
 Das Programm ist nicht digital signiert. Windows kann deshalb vor dem Start warnen.
 
-Der Installer kopiert das Programm nach `C:\Program Files\Spielmonitor`, richtet den Start bei der Anmeldung ein (mit Administratorrechten, ohne weitere Abfrage) und legt eine Desktop-Verknüpfung an.
+Der Installer kopiert das Programm nach `C:\Program Files\Gamesmonitor`, richtet den Start bei der Anmeldung ein (mit Administratorrechten, ohne weitere Abfrage) und legt eine Desktop-Verknüpfung an.
 
 **Entfernen:** `Uninstall.cmd` doppelklicken. Einstellungen und Berichte bleiben erhalten.
 
@@ -54,7 +54,7 @@ dotnet publish quellcode -c Release -o app
 
 ## Wo die Daten liegen
 
-Einstellungen, Protokolle und Absturzberichte liegen unter `%USERPROFILE%\Spielmonitor`. Sie enthalten Dateipfade und damit oft den Windows-Benutzernamen. Sieh sie durch, bevor du sie veröffentlichst, etwa in einem Fehlerbericht.
+Einstellungen, Protokolle und Absturzberichte liegen unter `%USERPROFILE%\Gamesmonitor`. Sie enthalten Dateipfade und damit oft den Windows-Benutzernamen. Sieh sie durch, bevor du sie veröffentlichst, etwa in einem Fehlerbericht.
 
 ## Grenzen des Weißschutzes
 

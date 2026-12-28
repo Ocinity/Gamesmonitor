@@ -1,7 +1,7 @@
 using Microsoft.Diagnostics.Tracing;
 using Microsoft.Diagnostics.Tracing.Session;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>
 /// Zählt die Bildausgaben (Present-Aufrufe) jedes Prozesses über Windows-Ereignisablaufverfolgung (ETW),
@@ -44,7 +44,7 @@ internal sealed class FpsTracker : IDisposable
                 _error = ("Für FPS mit Administratorrechten starten", "Start with administrator rights for FPS");
                 return;
             }
-            _session = new TraceEventSession("Spielmonitor-FPS") { StopOnDispose = true };
+            _session = new TraceEventSession("Gamesmonitor-FPS") { StopOnDispose = true };
             _session.EnableProvider(DxgiProvider, TraceEventLevel.Informational);
             _session.EnableProvider(D3D9Provider, TraceEventLevel.Informational);
             _session.EnableProvider(DxgKrnlProvider, TraceEventLevel.Informational, DxgKrnlPresentKeyword);
@@ -155,7 +155,7 @@ internal sealed class FpsTracker : IDisposable
     {
         if (TraceEventSession.IsElevated() != true) return "Nicht als Administrator gestartet.";
         var counts = new Dictionary<string, int>();
-        using var s = new TraceEventSession("Spielmonitor-Test") { StopOnDispose = true };
+        using var s = new TraceEventSession("Gamesmonitor-Test") { StopOnDispose = true };
         s.EnableProvider(DxgiProvider, TraceEventLevel.Informational);
         s.EnableProvider(D3D9Provider, TraceEventLevel.Informational);
         s.EnableProvider(DxgKrnlProvider, TraceEventLevel.Informational, DxgKrnlPresentKeyword);

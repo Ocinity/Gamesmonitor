@@ -3,7 +3,7 @@ using System.Diagnostics.Eventing.Reader;
 using System.Globalization;
 using System.Text;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 internal sealed class Row
 {
@@ -419,7 +419,7 @@ internal sealed class Session : IDisposable
         var sb = new StringBuilder();
         string line = new('-', 60);
 
-        sb.AppendLine(T("SPIELMONITOR – SITZUNGSBERICHT", "SPIELMONITOR – SESSION REPORT"));
+        sb.AppendLine(T("GAMESMONITOR – SITZUNGSBERICHT", "GAMESMONITOR – SESSION REPORT"));
         sb.AppendLine(new string('=', 60));
         sb.AppendLine(T($"Spiel:       {DisplayName}", $"Game:        {DisplayName}"));
         sb.AppendLine(T($"Programm:    {ExePath}", $"Program:     {ExePath}"));
@@ -431,7 +431,7 @@ internal sealed class Session : IDisposable
         sb.AppendLine(T("BILDRATE", "FRAME RATE"));
         sb.AppendLine(line);
         if (fpsRows.Count == 0)
-            sb.AppendLine(T("Keine FPS-Daten (Spielmonitor lief ohne Administratorrechte oder das Spiel gibt keine erkennbaren Bilder aus).", "No FPS data (Spielmonitor ran without administrator rights or the game shows no detectable frames)."));
+            sb.AppendLine(T("Keine FPS-Daten (Gamesmonitor lief ohne Administratorrechte oder das Spiel gibt keine erkennbaren Bilder aus).", "No FPS data (Gamesmonitor ran without administrator rights or the game shows no detectable frames)."));
         else
         {
             var fps = fpsRows.Select(r => r.Fps).OrderBy(x => x).ToList();
@@ -573,7 +573,7 @@ internal sealed class Session : IDisposable
         double S(string k) => shares.GetValueOrDefault(k);
         if (fpsRows.Count == 0)
         {
-            tips.Add(T("Ohne FPS-Daten ist keine Bewertung der Grafikeinstellungen möglich. Spielmonitor über die Desktop-Verknüpfung starten (Administratorrechte).", "Without FPS data the graphics settings cannot be assessed. Start Spielmonitor with the desktop shortcut (administrator rights)."));
+            tips.Add(T("Ohne FPS-Daten ist keine Bewertung der Grafikeinstellungen möglich. Gamesmonitor über die Desktop-Verknüpfung starten (Administratorrechte).", "Without FPS data the graphics settings cannot be assessed. Start Gamesmonitor with the desktop shortcut (administrator rights)."));
             return tips;
         }
         double avgFps = fpsRows.Average(r => r.Fps);
@@ -640,7 +640,7 @@ internal sealed class Session : IDisposable
     string WriteReport(string reason, uint? code, string ev1000, string ev1002, string wer)
     {
         var sb = new StringBuilder();
-        sb.AppendLine(T("SPIELMONITOR – ABSTURZBERICHT", "SPIELMONITOR – CRASH REPORT"));
+        sb.AppendLine(T("GAMESMONITOR – ABSTURZBERICHT", "GAMESMONITOR – CRASH REPORT"));
         sb.AppendLine(new string('=', 60));
         sb.AppendLine(T($"Spiel:           {DisplayName}", $"Game:            {DisplayName}"));
         sb.AppendLine(T($"Programm:        {ExeName}.exe (PID {Pid})", $"Program:         {ExeName}.exe (PID {Pid})"));

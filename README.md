@@ -1,12 +1,12 @@
-<img src="quellcode/icon.png" width="96" alt="Spielmonitor icon">
+<img src="quellcode/icon.png" width="96" alt="Gamesmonitor icon">
 
-# Spielmonitor
+# Gamesmonitor
 
 **English** · [Deutsch](README.de.md)
 
 **Designed for dual-monitor setups:** the game runs on your main monitor, the overlay on the second one.
 
-Spielmonitor (German for "game monitor") is a small Windows program. It shows FPS and hardware usage, logs every session and helps you find out why a game stutters or crashes. Its white guard dims the screen when the picture suddenly turns white.
+Gamesmonitor is a small Windows program. It shows FPS and hardware usage, logs every session and helps you find out why a game stutters or crashes. Its white guard dims the screen when the picture suddenly turns white.
 
 ## Features
 
@@ -17,7 +17,7 @@ Spielmonitor (German for "game monitor") is a small Windows program. It shows FP
 - **White guard:** adjustable strength and threshold, optionally outside of games too; toggle with `Ctrl+Alt+W`
 - **Two languages:** English (default) and German, switchable at the top of the first settings tab
 
-Spielmonitor does not hook into games and sends no data to the internet.
+Gamesmonitor does not hook into games and sends no data to the internet.
 
 ## Requirements
 
@@ -31,13 +31,13 @@ The program also starts with a single monitor, but the overlay then sits in the 
 
 ## Installation
 
-1. Download the ZIP file from [Releases](https://github.com/Ocinity/Spielmonitor/releases/latest) and **extract all of it**.
+1. Download the ZIP file from [Releases](https://github.com/Ocinity/Gamesmonitor/releases/latest) and **extract all of it**.
 2. Double-click `Install.cmd` and confirm the Windows prompt.
-3. Spielmonitor starts and appears as a small arrow in the top left corner of the second monitor. Click it to open the overlay, and the gear icon to open the settings.
+3. Gamesmonitor starts and appears as a small arrow in the top left corner of the second monitor. Click it to open the overlay, and the gear icon to open the settings.
 
 The program is not digitally signed, so Windows may show a warning before it starts.
 
-The installer copies the program to `C:\Program Files\Spielmonitor`, makes it start when you sign in (with administrator rights, without further prompts) and creates a desktop shortcut.
+The installer copies the program to `C:\Program Files\Gamesmonitor`, makes it start when you sign in (with administrator rights, without further prompts) and creates a desktop shortcut.
 
 **Uninstall:** double-click `Uninstall.cmd`. Your settings and reports are kept.
 
@@ -54,7 +54,7 @@ Code comments and some folder names are in German (`quellcode` = source code).
 
 ## Where your data is stored
 
-Settings, logs and crash reports are in `%USERPROFILE%\Spielmonitor` (`protokolle` = logs, `absturzberichte` = crash reports). They contain file paths and therefore often your Windows user name. Look through them before you publish them, for example in a bug report.
+Settings, logs and crash reports are in `%USERPROFILE%\Gamesmonitor` (`protokolle` = logs, `absturzberichte` = crash reports). They contain file paths and therefore often your Windows user name. Look through them before you publish them, for example in a bug report.
 
 ## Limits of the white guard
 

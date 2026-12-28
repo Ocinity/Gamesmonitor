@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 internal static class Native
 {

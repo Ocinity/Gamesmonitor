@@ -1,14 +1,22 @@
 using System.Text.Json;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 internal static class Paths
 {
-    public static readonly string Root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Spielmonitor");
+    public static readonly string Root = PickRoot(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+
+    /// <summary>Datenordner. Bis Version 1.0.0 hieß das Programm „Spielmonitor“: vorhandene Daten dort weiter benutzen.</summary>
+    internal static string PickRoot(string home)
+    {
+        string root = Path.Combine(home, "Gamesmonitor"), old = Path.Combine(home, "Spielmonitor");
+        return !File.Exists(Path.Combine(root, "einstellungen.json")) && File.Exists(Path.Combine(old, "einstellungen.json")) ? old : root;
+    }
+
     public static readonly string Logs = Path.Combine(Root, "protokolle");
     public static readonly string Reports = Path.Combine(Root, "absturzberichte");
     public static readonly string SettingsFile = Path.Combine(Root, "einstellungen.json");
-    public static readonly string ErrorLog = Path.Combine(Logs, "spielmonitor-fehler.log");
+    public static readonly string ErrorLog = Path.Combine(Logs, "gamesmonitor-fehler.log");
 
     public static void Ensure()
     {
@@ -38,7 +46,7 @@ internal sealed class Settings
     /// <summary>Größe des Overlays, 0,75–1,5.</summary>
     public double Scale { get; set; } = 1.0;
 
-    /// <summary>Weißschutz: dunkelt den Spielmonitor ab, wenn das Bild weiß wird.</summary>
+    /// <summary>Weißschutz: dunkelt den Monitor mit dem Spiel ab, wenn das Bild weiß wird.</summary>
     public bool WhiteGuard { get; set; } = false;
 
     /// <summary>Ab welcher Helligkeit (in %) ein Bildbereich als weiß gilt.</summary>

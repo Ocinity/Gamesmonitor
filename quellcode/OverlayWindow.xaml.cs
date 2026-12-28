@@ -7,7 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 public partial class OverlayWindow : Window
 {
@@ -242,15 +242,15 @@ public partial class OverlayWindow : Window
         switch (state)
         {
             case MonitorState.Idle:
-                TitleText.Text = "Spielmonitor";
+                TitleText.Text = "Gamesmonitor";
                 Status.Text = T("Bereit", "Ready");
                 break;
             case MonitorState.Searching:
-                TitleText.Text = "Spielmonitor";
+                TitleText.Text = "Gamesmonitor";
                 Status.Text = T($"Suche laufendes Spiel … noch {_c.SearchRemaining} s", $"Looking for a running game … {_c.SearchRemaining} s left");
                 break;
             case MonitorState.NotFound:
-                TitleText.Text = "Spielmonitor";
+                TitleText.Text = "Gamesmonitor";
                 Status.Text = T($"Kein Spiel gefunden ({Controller.SearchSeconds} s gesucht).", $"No game found (searched for {Controller.SearchSeconds} s).");
                 break;
             case MonitorState.Tracking:

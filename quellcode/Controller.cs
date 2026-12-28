@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 internal enum MonitorState { Idle, Searching, NotFound, Tracking, Ended }
 
@@ -12,7 +12,7 @@ internal sealed class Controller : IDisposable
     // Programme, die Bilder ausgeben, aber keine Spiele sind
     public static readonly HashSet<string> BuiltInExclude = new(StringComparer.OrdinalIgnoreCase)
     {
-        "dwm", "explorer", "spielmonitor", "csrss", "winlogon", "searchhost", "startmenuexperiencehost", "shellexperiencehost",
+        "dwm", "explorer", "gamesmonitor", "spielmonitor", "csrss", "winlogon", "searchhost", "startmenuexperiencehost", "shellexperiencehost",
         "textinputhost", "applicationframehost", "systemsettings", "taskmgr", "lockapp", "widgets", "widgetservice", "searchapp",
         "msedge", "msedgewebview2", "chrome", "firefox", "opera", "opera_gx", "brave", "vivaldi", "iexplore",
         "steam", "steamwebhelper", "upc", "ubisoftconnect", "uplaywebcore", "ubisoftgamelauncher", "epicgameslauncher", "epicwebhelper",

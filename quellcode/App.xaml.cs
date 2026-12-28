@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 public partial class App : Application
 {
@@ -12,7 +12,7 @@ public partial class App : Application
         base.OnStartup(e);
         Paths.Ensure();
 
-        // Testmodus für die FPS-Messung: Spielmonitor.exe --etwtest <Sekunden> <Ausgabedatei>
+        // Testmodus für die FPS-Messung: Gamesmonitor.exe --etwtest <Sekunden> <Ausgabedatei>
         if (e.Args.Length >= 3 && e.Args[0] == "--etwtest")
         {
             File.WriteAllText(e.Args[2], FpsTracker.Probe(int.Parse(e.Args[1])));
@@ -24,6 +24,7 @@ public partial class App : Application
         int vi = Array.IndexOf(e.Args, "--vorschau");
         bool preview = vi >= 0;
         bool first = true;
+        // Mutex unter dem früheren Namen, damit alte und neue Version nicht gleichzeitig laufen
         if (!preview) _mutex = new Mutex(true, @"Local\Spielmonitor-Instanz", out first);
         if (!first)
         {

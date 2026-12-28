@@ -4,10 +4,10 @@ using Vortice.Direct3D;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>
-/// Weißschutz: liest jedes neue Bild des Spielmonitors über die Desktopduplizierung, mittelt es auf der Grafikkarte
+/// Weißschutz: liest jedes neue Bild des Monitors mit dem Spiel über die Desktopduplizierung, mittelt es auf der Grafikkarte
 /// auf ein grobes Raster und legt bei einem weißen Bild sofort ein schwarzes, einstellbar durchsichtiges Fenster darüber.
 /// Das schwarze Fenster ist von der Aufnahme ausgeschlossen, damit weiter gemessen werden kann, ob das Spiel noch weiß ist.
 /// Bei exklusivem Vollbild wird statt des Fensters die Gammatabelle des Monitors verwendet. Hängt sich nicht ins Spiel ein.
@@ -202,7 +202,7 @@ internal sealed class WhiteGuard : IDisposable
             lpfnWndProc = Marshal.GetFunctionPointerForDelegate(_wndProc),
             hInstance = inst,
             hbrBackground = Native.GetStockObject(Native.BLACK_BRUSH),
-            lpszClassName = "SpielmonitorWeissschutz"
+            lpszClassName = "GamesmonitorWeissschutz"
         };
         Native.RegisterClassEx(ref wc); // schlägt beim zweiten Mal fehl, die Klasse existiert dann schon
         uint ex = (uint)(Native.WS_EX_LAYERED | Native.WS_EX_TRANSPARENT | Native.WS_EX_TOPMOST | Native.WS_EX_TOOLWINDOW | Native.WS_EX_NOACTIVATE);

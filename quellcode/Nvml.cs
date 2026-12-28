@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Spielmonitor;
+namespace Gamesmonitor;
 
 /// <summary>NVIDIA-Werte über die NVML-Bibliothek des Treibers (Temperatur, Takt, Leistung, Drosselung, VRAM).</summary>
 internal sealed class Nvml : IDisposable
